@@ -1,0 +1,2 @@
+# lokaverkefni
+Ólafur Freyr Ingason
