@@ -3,29 +3,23 @@
 
 ## Leiðbeiningar fyrir Áslaugu
 
-Hér útskýri ég hvernig Áslaug getur búið til notendur, sett þá í hópa og virkjað aðgang Erlu og Erlendar. Allar skipanirnar eru keyrðar með `sudo`.
-
 ### Búa til notanda og setja í hópa
 
     sudo useradd -m -s /bin/bash -c "Fullt Nafn" -G allir,forritun notandanafn
     sudo passwd notandanafn
     sudo chage -d 0 notandanafn
 
-Fyrsta skipunin býr til notandann með heimasvæði, bash-skel og fullu nafni og setur hann í hópana. Allir eiga að vera í `allir` og svo `forritun` eða `markadsmal` eftir starfi. Önnur skipunin setur lykilorð og sú þriðja lætur notandann breyta því þegar hann skráir sig inn í fyrsta skipti.
+Fyrsta skipunin býr til notandann og setur hann í hópa, önnur setur lykilorð og sú þriðja lætur hann breyta því við fyrstu innskráningu.
 
 Til að bæta notanda sem er þegar til í hóp:
 
     sudo usermod -aG markadsmal notandanafn
 
-Það þarf að muna eftir `-a`, annars dettur notandinn úr hinum hópunum.
-
 ### Virkja aðgang Erlu og Erlendar
 
     sudo usermod -U erla
     sudo usermod -U erlendur
-
-`-U` aflæsir aðganginum svo þau geti skráð sig inn.
-
+    
 Skjáskot (e. screenshot) af DATA möpputrénu (keyrið sudo ls -alR skipunina í DATA möppunni).
 
 <img width="892" height="450" alt="Screenshot 2026-12-10 131515" src="https://github.com/user-attachments/assets/f2733994-504a-4b24-b1c2-b47eb3002d49" />
